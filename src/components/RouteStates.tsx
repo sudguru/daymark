@@ -12,7 +12,15 @@ export function RoutePending() {
 
 export function RouteError({ error }: ErrorComponentProps) {
   const router = useRouter();
-  const message = error instanceof Error ? error.message : String(error);
+  const message =
+    error instanceof Error
+      ? error.message
+      : error !== null &&
+          typeof error === "object" &&
+          "message" in error &&
+          typeof error.message === "string"
+        ? error.message
+        : String(error);
 
   return (
     <main className="route-state route-state--error" role="alert">

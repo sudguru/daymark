@@ -10,42 +10,132 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as ProjectsProjectIdRouteImport } from './routes/projects.$projectId'
 import { Route as TodosTodoIdRouteImport } from './routes/todos.$todoId'
+import { Route as ProjectsProjectIdIndexRouteImport } from './routes/projects.$projectId.index'
+import { Route as ProjectsProjectIdViewRouteImport } from './routes/projects.$projectId.view'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjectsRoute,
+} as any)
+const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
+  id: '/$projectId',
+  path: '/$projectId',
+  getParentRoute: () => ProjectsRoute,
+} as any)
 const TodosTodoIdRoute = TodosTodoIdRouteImport.update({
   id: '/todos/$todoId',
   path: '/todos/$todoId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsProjectIdIndexRoute = ProjectsProjectIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjectsProjectIdRoute,
+} as any)
+const ProjectsProjectIdViewRoute = ProjectsProjectIdViewRouteImport.update({
+  id: '/view',
+  path: '/view',
+  getParentRoute: () => ProjectsProjectIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/profile': typeof ProfileRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/signin': typeof SigninRoute
+  '/projects/$projectId': typeof ProjectsProjectIdRouteWithChildren
   '/todos/$todoId': typeof TodosTodoIdRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/projects/$projectId/view': typeof ProjectsProjectIdViewRoute
+  '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/profile': typeof ProfileRoute
+  '/signin': typeof SigninRoute
   '/todos/$todoId': typeof TodosTodoIdRoute
+  '/projects': typeof ProjectsIndexRoute
+  '/projects/$projectId/view': typeof ProjectsProjectIdViewRoute
+  '/projects/$projectId': typeof ProjectsProjectIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/profile': typeof ProfileRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/signin': typeof SigninRoute
+  '/projects/$projectId': typeof ProjectsProjectIdRouteWithChildren
   '/todos/$todoId': typeof TodosTodoIdRoute
+  '/projects/': typeof ProjectsIndexRoute
+  '/projects/$projectId/view': typeof ProjectsProjectIdViewRoute
+  '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/todos/$todoId'
+  fullPaths:
+    | '/'
+    | '/profile'
+    | '/projects'
+    | '/signin'
+    | '/projects/$projectId'
+    | '/todos/$todoId'
+    | '/projects/'
+    | '/projects/$projectId/view'
+    | '/projects/$projectId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/todos/$todoId'
-  id: '__root__' | '/' | '/todos/$todoId'
+  to:
+    | '/'
+    | '/profile'
+    | '/signin'
+    | '/todos/$todoId'
+    | '/projects'
+    | '/projects/$projectId/view'
+    | '/projects/$projectId'
+  id:
+    | '__root__'
+    | '/'
+    | '/profile'
+    | '/projects'
+    | '/signin'
+    | '/projects/$projectId'
+    | '/todos/$todoId'
+    | '/projects/'
+    | '/projects/$projectId/view'
+    | '/projects/$projectId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ProfileRoute: typeof ProfileRoute
+  ProjectsRoute: typeof ProjectsRouteWithChildren
+  SigninRoute: typeof SigninRoute
   TodosTodoIdRoute: typeof TodosTodoIdRoute
 }
 
@@ -58,6 +148,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
+    '/projects/$projectId': {
+      id: '/projects/$projectId'
+      path: '/$projectId'
+      fullPath: '/projects/$projectId'
+      preLoaderRoute: typeof ProjectsProjectIdRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
     '/todos/$todoId': {
       id: '/todos/$todoId'
       path: '/todos/$todoId'
@@ -65,11 +190,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TodosTodoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/': {
+      id: '/projects/$projectId/'
+      path: '/'
+      fullPath: '/projects/$projectId/'
+      preLoaderRoute: typeof ProjectsProjectIdIndexRouteImport
+      parentRoute: typeof ProjectsProjectIdRoute
+    }
+    '/projects/$projectId/view': {
+      id: '/projects/$projectId/view'
+      path: '/view'
+      fullPath: '/projects/$projectId/view'
+      preLoaderRoute: typeof ProjectsProjectIdViewRouteImport
+      parentRoute: typeof ProjectsProjectIdRoute
+    }
   }
 }
 
+interface ProjectsProjectIdRouteChildren {
+  ProjectsProjectIdViewRoute: typeof ProjectsProjectIdViewRoute
+  ProjectsProjectIdIndexRoute: typeof ProjectsProjectIdIndexRoute
+}
+
+const ProjectsProjectIdRouteChildren: ProjectsProjectIdRouteChildren = {
+  ProjectsProjectIdViewRoute: ProjectsProjectIdViewRoute,
+  ProjectsProjectIdIndexRoute: ProjectsProjectIdIndexRoute,
+}
+
+const ProjectsProjectIdRouteWithChildren =
+  ProjectsProjectIdRoute._addFileChildren(ProjectsProjectIdRouteChildren)
+
+interface ProjectsRouteChildren {
+  ProjectsProjectIdRoute: typeof ProjectsProjectIdRouteWithChildren
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
+}
+
+const ProjectsRouteChildren: ProjectsRouteChildren = {
+  ProjectsProjectIdRoute: ProjectsProjectIdRouteWithChildren,
+  ProjectsIndexRoute: ProjectsIndexRoute,
+}
+
+const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
+  ProjectsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ProfileRoute: ProfileRoute,
+  ProjectsRoute: ProjectsRouteWithChildren,
+  SigninRoute: SigninRoute,
   TodosTodoIdRoute: TodosTodoIdRoute,
 }
 export const routeTree = rootRouteImport
